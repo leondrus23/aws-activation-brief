@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TCS · North America AWS Co-Sell Activation · Leo Thornton</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Hallmark · macrostructure: Stat-Led · tone: executive-intel · anchor hue: electric-cobalt
+     * theme: custom (vibe: "deep navy command · electric precision · field urgency · terminal authority")
+     * paper: oklch(11% 0.025 248) · accent: oklch(72% 0.18 248) electric-cobalt · secondary: oklch(68% 0.22 25) vivid-red
+     * display: Space Grotesk (grotesk-sans) · body: DM Sans · mono: DM Mono
+     * axes: dark / grotesk-sans / electric-cobalt
+     * nav: N9 edge-aligned · footer: Ft6 letter-close
+     * pre-emit critique: P5 H5 E5 S5 R4 V5
+     * differs from previous on: paper-band (dark vs light) · display-style (grotesk-sans vs geometric-sans) · accent-hue (electric-cobalt vs cool-navy-warm-red-dual)
+     */
+
+    /* ============================================================
+       TOKENS
+    ============================================================ */
+    :root {
+      /* Paper — deep navy dark */
+      --color-paper:         oklch(11% 0.025 248);
+      --color-paper-2:       oklch(16% 0.028 248);
+      --color-paper-3:       oklch(21% 0.030 248);
+      --color-paper-alpha:   oklch(11% 0.025 248 / 0.94);
+
+      /* Ink on dark */
+      --color-ink:           oklch(95% 0.008 96);
+      --color-ink-2:         oklch(80% 0.015 248);
+      --color-ink-muted:     oklch(52% 0.020 248);
+
+      /* Electric cobalt accent */
+      --color-accent:        oklch(72% 0.18 248);
+      --color-accent-hover:  oklch(78% 0.18 248);
+      --color-accent-dim:    oklch(35% 0.08 248);
+      --color-accent-pale:   oklch(55% 0.10 248);
+      --color-accent-on:     oklch(11% 0.025 248);
+
+      /* Red urgency */
+      --color-red:           oklch(68% 0.22 25);
+      --color-red-bg:        oklch(18% 0.07 20);
+      --color-red-border:    oklch(38% 0.15 20);
+
+      /* Amber — proof callouts */
+      --color-amber:         oklch(78% 0.14 75);
+      --color-amber-bg:      oklch(17% 0.04 70);
+      --color-amber-border:  oklch(42% 0.12 68);
+
+      /* Rule */
+      --color-rule:          oklch(24% 0.025 248);
+
+      /* Fonts */
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --font-mono:    'DM Mono', 'Courier New', monospace;
+
+      /* Type scale */
+      --text-xs:         0.72rem;
+      --text-sm:         0.84rem;
+      --text-base:       1rem;
+      --text-lg:         1.125rem;
+      --text-xl:         1.375rem;
+      --text-2xl:        1.75rem;
+      --text-3xl:        2.25rem;
+      --text-4xl:        3rem;
+      --text-display-s:  3.75rem;
+      --text-display:    5rem;
+
+      /* Spacing — 4pt scale */
+      --space-xs:   0.25rem;
+      --space-sm:   0.5rem;
+      --space-md:   1rem;
+      --space-lg:   1.5rem;
+      --space-xl:   2.5rem;
+      --space-2xl:  4rem;
+      --space-3xl:  6rem;
+      --space-4xl:  9rem;
+
+      /* Radii */
+      --radius-sm: 3px;
+      --radius-md: 8px;
+
+      /* Easing */
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in:     cubic-bezier(0.4, 0, 1, 1);
+      --ease-in-out: cubic-bezier(0.37, 0, 0.63, 1);
+
+      /* Durations */
+      --dur-fast: 150ms;
+      --dur-base: 300ms;
+      --dur-slow: 600ms;
+
+      /* Layout */
+      --grid-max: 1200px;
+      --header-h: 3.25rem;
+    }
+
+    /* ============================================================
+       RESET
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      overflow-x: clip;
+      background: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       LAYOUT
+    ============================================================ */
+    .container {
+      max-width: var(--grid-max);
+      margin-inline: auto;
+      padding-inline: var(--space-xl);
+    }
+
+    @media (max-width: 768px)  { .container { padding-inline: var(--space-lg); } }
+    @media (max-width: 414px)  { .container { padding-inline: var(--space-md); } }
+
+    /* ============================================================
+       N9 — EDGE-ALIGNED HEADER
+    ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: var(--color-paper-alpha);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .header-inner {
+      max-width: var(--grid-max);
+      margin-inline: auto;
+      padding-inline: var(--space-xl);
+      height: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .header-author {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--color-accent);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .header-doc {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+      letter-spacing: 0.04em;
+      text-align: right;
+    }
+
+    @media (max-width: 768px) {
+      .header-inner { padding-inline: var(--space-lg); }
+      .header-doc { display: none; }
+    }
+
+    /* ============================================================
+       HERO — STAT-LED
+       Stats fill the top; verdict headline below
+    ============================================================ */
+    .hero {
+      padding-top: var(--space-3xl);
+      padding-bottom: var(--space-3xl);
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    /* 3-column stats grid */
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--color-rule);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: var(--space-3xl);
+    }
+
+    .hero-stat {
+      background: var(--color-paper);
+      padding: var(--space-2xl) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .hero-stat.alert {
+      background: var(--color-red-bg);
+    }
+
+    .hero-stat--wide {
+      grid-column: span 2;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4.5vw, 4rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--color-ink);
+    }
+
+    .hero-stat.alert .stat-num {
+      color: var(--color-red);
+    }
+
+    .stat-label-primary {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-ink-2);
+      line-height: 1.4;
+    }
+
+    .stat-label-secondary {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+      .hero-stats-grid { grid-template-columns: 1fr 1fr; }
+      .hero-stat--wide { grid-column: span 2; }
+      .hero-stat { padding: var(--space-xl) var(--space-lg); }
+    }
+
+    @media (max-width: 414px) {
+      .hero-stats-grid { grid-template-columns: 1fr; }
+      .hero-stat--wide { grid-column: span 1; }
+      .stat-num { font-size: var(--text-4xl); }
+    }
+
+    /* Verdict — below the stats */
+    .hero-verdict {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: var(--text-display-s);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--color-ink);
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+
+    .hero-headline .accent-span {
+      color: var(--color-accent);
+    }
+
+    .hero-sub {
+      max-width: 700px;
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      line-height: 1.65;
+      color: var(--color-ink-2);
+    }
+
+    .hero-byline {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--color-rule);
+    }
+
+    .byline-name {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--color-accent);
+      letter-spacing: -0.01em;
+    }
+
+    .byline-sep { color: var(--color-rule); }
+
+    .byline-meta {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 768px) {
+      .hero-headline { font-size: var(--text-3xl); }
+      .hero-sub { font-size: var(--text-base); }
+    }
+
+    @media (max-width: 414px) {
+      .hero-headline { font-size: var(--text-2xl); }
+      .byline-sep { display: none; }
+      .hero-byline { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ============================================================
+       SHARED — LABEL GRID
+    ============================================================ */
+    .label-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      font-weight: 500;
+      padding-top: 0.3em;
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-xl));
+    }
+
+    @media (max-width: 768px) {
+      .label-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+      .section-label { position: static; }
+    }
+
+    /* ============================================================
+       DIAGNOSIS
+    ============================================================ */
+    .diagnosis {
+      padding-block: var(--space-3xl);
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .diagnosis-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .diagnosis-paras {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .diagnosis-paras p {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      line-height: 1.7;
+      color: var(--color-ink);
+    }
+
+    .diagnosis-paras strong {
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    .diamond-callout {
+      background: var(--color-paper-2);
+      border-left: 3px solid var(--color-accent);
+      padding: var(--space-lg) var(--space-xl);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .diamond-callout-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      font-weight: 500;
+      margin-bottom: var(--space-sm);
+    }
+
+    .diamond-callout p {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.65;
+      color: var(--color-ink-2);
+    }
+
+    .diagnosis-alert {
+      background: var(--color-red-bg);
+      border-left: 3px solid var(--color-red-border);
+      padding: var(--space-lg) var(--space-xl);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .diagnosis-alert p {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.65;
+      color: var(--color-ink-2);
+    }
+
+    .diagnosis-alert strong {
+      color: var(--color-ink);
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .diagnosis-paras p { font-size: var(--text-base); }
+    }
+
+    /* ============================================================
+       PLAYS INTRO HEADER
+    ============================================================ */
+    .plays-intro {
+      padding-top: var(--space-3xl);
+      padding-bottom: var(--space-2xl);
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .plays-intro-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .plays-intro-title {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      font-weight: 700;
+      color: var(--color-ink);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+
+    .plays-intro-sub {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-ink-muted);
+    }
+
+    @media (max-width: 768px) {
+      .plays-intro-title { font-size: var(--text-2xl); }
+    }
+
+    /* ============================================================
+       PLAYS — Stat-Led rhythm within each play
+    ============================================================ */
+    .play {
+      padding-block: var(--space-3xl);
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .play-inner {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .play-index {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-xl));
+    }
+
+    .play-num {
+      font-family: var(--font-display);
+      font-size: 6rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--color-accent-dim);
+      letter-spacing: -0.05em;
+    }
+
+    .play-tag {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .play-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .play-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .play-title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--color-ink);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+
+    .play-tagline {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      font-weight: 500;
+      color: var(--color-accent);
+      line-height: 1.5;
+      font-style: normal;
+    }
+
+    /* Dominant proof stat — Stat-Led within each play */
+    .play-proof-stat {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xl);
+      padding-block: var(--space-lg);
+      border-top: 1px solid var(--color-rule);
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .proof-num {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 5.5vw, 5rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+    }
+
+    .proof-num.amber { color: var(--color-amber); }
+    .proof-num.accent { color: var(--color-accent); }
+
+    .proof-stat-desc {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .proof-stat-label {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-ink-2);
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    .proof-stat-sub {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Two-column play body */
+    .play-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+    }
+
+    .play-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .col-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--color-ink-muted);
+      font-weight: 500;
+      margin-bottom: calc(-1 * var(--space-sm));
+    }
+
+    .col-text {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.65;
+      color: var(--color-ink);
+    }
+
+    .named-targets {
+      background: var(--color-paper-2);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-sm);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .named-targets-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-ink-muted);
+      margin-bottom: var(--space-sm);
+    }
+
+    .named-targets-text {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-ink);
+      line-height: 1.55;
+    }
+
+    /* Expansion economics callout */
+    .economics-callout {
+      background: var(--color-amber-bg);
+      border-left: 3px solid var(--color-amber-border);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .economics-callout-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--color-amber);
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+    }
+
+    .economics-callout p {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--color-amber);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 1024px) {
+      .play-body { grid-template-columns: 1fr; gap: var(--space-lg); }
+    }
+
+    @media (max-width: 768px) {
+      .play-inner { grid-template-columns: 1fr; gap: var(--space-lg); }
+      .play-index {
+        position: static;
+        flex-direction: row;
+        align-items: baseline;
+        gap: var(--space-md);
+      }
+      .play-num { font-size: var(--text-4xl); color: var(--color-accent); }
+      .play-title { font-size: var(--text-xl); }
+      .play-proof-stat { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
+      .proof-num { font-size: var(--text-4xl); }
+    }
+
+    @media (max-width: 414px) {
+      .play-num { font-size: var(--text-3xl); }
+      .play-title { font-size: var(--text-lg); }
+      .proof-num { font-size: var(--text-3xl); }
+    }
+
+    /* ============================================================
+       90-DAY ROADMAP
+    ============================================================ */
+    .roadmap {
+      background: var(--color-paper-2);
+      padding-block: var(--space-3xl);
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .roadmap-header { margin-bottom: var(--space-2xl); }
+
+    .roadmap-title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--color-ink);
+      letter-spacing: -0.02em;
+    }
+
+    .roadmap-sub {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-ink-muted);
+      margin-top: var(--space-sm);
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .roadmap-phase {
+      background: var(--color-paper);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      border-right: 1px solid var(--color-rule);
+    }
+
+    .roadmap-phase:last-child { border-right: none; }
+
+    .phase-meta { display: flex; flex-direction: column; gap: var(--space-xs); }
+
+    .phase-seq {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--color-ink-muted);
+    }
+
+    .phase-name {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--color-accent);
+      letter-spacing: -0.015em;
+    }
+
+    .phase-span {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+    }
+
+    .phase-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .phase-item {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-ink);
+      line-height: 1.5;
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--color-rule);
+    }
+
+    .phase-item strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-ink-muted);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .phase-deliverable {
+      margin-top: auto;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--color-paper-3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-rule);
+    }
+
+    .phase-deliverable-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-xs);
+    }
+
+    .phase-deliverable-text {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-ink);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .roadmap-grid { grid-template-columns: 1fr; }
+      .roadmap-phase { border-right: none; border-bottom: 1px solid var(--color-rule); }
+      .roadmap-phase:last-child { border-bottom: none; }
+    }
+
+    /* ============================================================
+       WHY LEO
+    ============================================================ */
+    .why-leo {
+      padding-block: var(--space-3xl);
+      border-bottom: 2px solid var(--color-accent);
+    }
+
+    .why-leo-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .why-leo-title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--color-ink);
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+
+    .proof-points {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .proof-point {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .pp-num {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--color-accent-dim);
+      letter-spacing: -0.05em;
+      line-height: 1;
+      padding-top: 0.1em;
+    }
+
+    .pp-text {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.7;
+      color: var(--color-ink);
+    }
+
+    .pp-text strong {
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+
+    @media (max-width: 768px) {
+      .why-leo-title { font-size: var(--text-xl); }
+    }
+
+    @media (max-width: 414px) {
+      .proof-point { grid-template-columns: 36px 1fr; gap: var(--space-md); }
+      .pp-num { font-size: var(--text-xl); }
+    }
+
+    /* ============================================================
+       FOOTER — Ft6 Letter Close
+    ============================================================ */
+    .footer {
+      padding-block: var(--space-3xl);
+    }
+
+    .footer-close {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      max-width: 660px;
+    }
+
+    .footer-close-p {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      line-height: 1.7;
+      color: var(--color-ink-2);
+    }
+
+    .footer-close-p em {
+      font-style: normal;
+      color: var(--color-accent);
+      font-weight: 500;
+    }
+
+    .footer-signature {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-xl);
+      border-top: 1px solid var(--color-rule);
+    }
+
+    .footer-sig-em {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-sig-name {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      font-weight: 700;
+      color: var(--color-ink);
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+
+    .footer-sig-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+
+    .footer-link {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-accent-pale);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+
+    .footer-link:hover,
+    .footer-link.is-hover { color: var(--color-accent); }
+
+    .footer-link:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    .footer-link:active,
+    .footer-link.is-active { color: var(--color-ink-muted); }
+
+    @media (max-width: 768px) {
+      .footer-close-p { font-size: var(--text-base); }
+      .footer-sig-name { font-size: var(--text-2xl); }
+    }
+
+    /* ============================================================
+       REVEAL
+    ============================================================ */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity   var(--dur-slow)  var(--ease-out),
+          transform var(--dur-slow)  var(--ease-out);
+      }
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ============================================================
+       SR-ONLY
+    ============================================================ */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- N9 · Edge-aligned header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-author">Leo Thornton</span>
+      <span class="header-doc">TCS · AWS Alliance Director, North America · 2026</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         HERO — STAT-LED
+         Numbers first. Verdict below.
+    ============================================================ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+
+        <div class="hero-stats-grid" role="region" aria-label="Key partnership metrics">
+          <div class="hero-stat">
+            <div class="stat-num">$40.7B</div>
+            <div class="stat-label-primary">TCV · FY26</div>
+            <div class="stat-label-secondary">Record bookings — highest-ever</div>
+          </div>
+          <div class="hero-stat alert">
+            <div class="stat-num">−0.5%</div>
+            <div class="stat-label-primary">Dollar Revenue · YoY</div>
+            <div class="stat-label-secondary">First-ever contraction in TCS history</div>
+          </div>
+          <div class="hero-stat alert">
+            <div class="stat-num">+1.4%</div>
+            <div class="stat-label-primary">North America · Q4 FY26 QoQ CC</div>
+            <div class="stat-label-secondary">UK at +2.4% — NAMER is the gap</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-num">#1</div>
+            <div class="stat-label-primary">AWS Partner by Certified Headcount</div>
+            <div class="stat-label-secondary">Overtook Accenture, March 2025</div>
+          </div>
+          <div class="hero-stat alert hero-stat--wide">
+            <div class="stat-num">$1.5B</div>
+            <div class="stat-label-primary">Anthropic Enterprise JV · May 2026</div>
+            <div class="stat-label-secondary">Targeting the same BFSI and Healthcare accounts — directly</div>
+          </div>
+        </div>
+
+        <div class="hero-verdict reveal">
+          <h1 class="hero-headline" id="hero-title">
+            70,000 Certifications. $40.7B Committed. <span class="accent-span">North America at +1.4%.</span>
+          </h1>
+          <p class="hero-sub">Three executable plays to convert TCS's credential scale into recognized revenue — before Anthropic's JV closes the window.</p>
+          <div class="hero-byline">
+            <span class="byline-name">Leo Thornton</span>
+            <span class="byline-sep" aria-hidden="true">·</span>
+            <span class="byline-meta">4 years inside Amazon Web Services</span>
+            <span class="byline-sep" aria-hidden="true">·</span>
+            <span class="byline-meta">$30M partner pipeline in 6 months</span>
+            <span class="byline-sep" aria-hidden="true">·</span>
+            <span class="byline-meta">Director, Cloud Alliances</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DIAGNOSIS
+    ============================================================ -->
+    <section class="diagnosis" aria-labelledby="diagnosis-label">
+      <div class="container">
+        <div class="label-grid">
+          <div class="section-label" id="diagnosis-label" aria-label="Section: The Diagnosis">The Diagnosis</div>
+          <div class="diagnosis-body reveal">
+
+            <div class="diagnosis-paras">
+              <p>TCS achieved the AWS certification milestone in March 2025 and was a launch partner for the Agentic AI Specialization at re:Invent 2025. Yet FY26 produced TCS's first-ever dollar revenue contraction while North America grew at barely half the UK's rate.</p>
+              <p>The gap is not strategy. TCS has the SCA, the specializations, the TCV. <strong>The gap is field co-sell activation:</strong> MAP programs approved but undeployed, JBP governance without clear pipeline accountability, and AWS NAMER field teams without a consistent cadence to bring TCS into active opportunities.</p>
+              <p>The Anthropic/Blackstone/Goldman JV (May 4, 2026) is now targeting these same enterprise AI transformation budgets — embedding engineers directly inside companies, bypassing GSIs. TCS's most defensible position is not matching Anthropic's AI narrative. It's the AWS co-sell infrastructure: access to enterprise accounts at a scale Anthropic's 30-person JV cannot replicate.</p>
+            </div>
+
+            <div class="diamond-callout">
+              <div class="diamond-callout-label">Structural Context</div>
+              <p>The revenue gap has a second driver that field execution alone won't resolve. Consulting's traditional pyramid — margin from analyst-layer billable hours — is under structural disruption from GenAI. The firms that survive build a diamond: a thick tier of AI Orchestrators who own client outcomes and price on results, not hours. TCS's SCA is its most important structural asset for this transition. The 25,000 AWS upskilling commitment is not a KPI — it is TCS's program for producing those Orchestrators at scale. MAP-funded POCs are the commercial instrument that prices their outcomes and accelerates margin recovery.</p>
+            </div>
+
+            <div class="diagnosis-alert">
+              <p><strong>Accenture's AABG</strong> has a named Global Lead, a dedicated CTO, and 1,200+ joint AWS projects. TCS's 2-in-a-box model has the right intent — but not yet the governance rigor that makes AWS PDMs prioritize TCS in their co-sell queue. That gap is structural and closeable. These three plays close it.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PLAYS INTRO
+    ============================================================ -->
+    <div class="plays-intro">
+      <div class="container">
+        <div class="label-grid">
+          <div class="section-label" aria-hidden="true">The Plays</div>
+          <div class="plays-intro-content">
+            <h2 class="plays-intro-title">Three plays. 90 days. SCA KPIs delivered.</h2>
+            <p class="plays-intro-sub">Each play is executable on day one. Each addresses a different layer of the co-sell gap. Sequenced, not siloed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         PLAY 01 — MAP Activation Sprint
+    ============================================================ -->
+    <section class="play" aria-labelledby="play1-title">
+      <div class="container">
+        <div class="play-inner">
+
+          <div class="play-index" aria-hidden="true">
+            <div class="play-num">01</div>
+            <div class="play-tag">MAP Activation<br>Sprint</div>
+          </div>
+
+          <div class="play-content reveal">
+            <div class="play-header">
+              <h3 class="play-title" id="play1-title">MAP Activation Sprint</h3>
+              <p class="play-tagline">The fastest SCA KPI mover — and the fastest path to recognized revenue.</p>
+            </div>
+
+            <div class="play-proof-stat">
+              <div class="proof-num amber">67%</div>
+              <div class="proof-stat-desc">
+                <div class="proof-stat-label">Deal cycle compression via MAP-funded PoC</div>
+                <div class="proof-stat-sub">18 months → 180 days · FSI accounts at Cutover</div>
+              </div>
+            </div>
+
+            <div class="play-body">
+              <div class="play-col">
+                <div class="col-label">The Gap</div>
+                <p class="col-text">MAP-eligible BFSI and Healthcare accounts across North America have approved programs that haven't been activated. TCS carries $13.4B in BFSI TCV; these accounts are high-density, high-MAP-eligibility, and underserved by active co-sell motions.</p>
+                <div class="named-targets">
+                  <div class="named-targets-label">Named Targets</div>
+                  <p class="named-targets-text">Top 10 BFSI accounts in North America with existing TCS delivery relationships; Healthcare accounts with cloud modernization backlog and MAP-eligible migration scope.</p>
+                </div>
+              </div>
+              <div class="play-col">
+                <div class="col-label">The Motion</div>
+                <p class="col-text">60-day inventory-to-activation sprint. Identify approved-but-undeployed MAP programs across NAMER. Prioritize top BFSI and Healthcare accounts with TCS delivery relationships + AWS PDM coverage. Launch 3–5 funded PoC programs. Each PoC triggers SCA KPI progress AND compresses deal velocity — MAP turns a 12-month due diligence cycle into a 60-day funded validation.</p>
+                <div class="economics-callout">
+                  <div class="economics-callout-label">Activation Economics</div>
+                  <p>$0.17–$0.40 per committed ARR dollar activated vs. $1.60 for net-new. TCS has $40.7B in committed TCV. Every MAP submission is a TCV-to-revenue conversion event — not a funding application.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PLAY 02 — Field Engagement Architecture
+    ============================================================ -->
+    <section class="play" aria-labelledby="play2-title">
+      <div class="container">
+        <div class="play-inner">
+
+          <div class="play-index" aria-hidden="true">
+            <div class="play-num">02</div>
+            <div class="play-tag">Field Engagement<br>Architecture</div>
+          </div>
+
+          <div class="play-content reveal">
+            <div class="play-header">
+              <h3 class="play-title" id="play2-title">The Field Engagement Architecture</h3>
+              <p class="play-tagline">Accenture's AABG has a named Global Lead and CTO. TCS wins by outrunning them operationally, not matching structurally.</p>
+            </div>
+
+            <div class="play-proof-stat">
+              <div class="proof-num accent">37%</div>
+              <div class="proof-stat-desc">
+                <div class="proof-stat-label">Improvement in partner time-to-market</div>
+                <div class="proof-stat-sub">900+ GSI professionals enabled at AWS · NAMER and EMEA</div>
+              </div>
+            </div>
+
+            <div class="play-body">
+              <div class="play-col">
+                <div class="col-label">The Gap</div>
+                <p class="col-text">Accenture's AABG operates as a dedicated joint entity with its own P&amp;L, named Global Lead, and 1,200+ joint projects. TCS's 2-in-a-box model has the right intent but lacks governance rigor — no consistent monthly ops cadence with AWS NAMER PDM/PSM leads, no JBP with vertical-specific pipeline targets, no named SCA KPI dashboard that AWS reviews quarterly.</p>
+                <div class="named-targets">
+                  <div class="named-targets-label">Named Targets</div>
+                  <p class="named-targets-text">AWS North America PDM/PSM leadership; TCS North America industry solution unit leads for BFSI, Healthcare, Manufacturing.</p>
+                </div>
+              </div>
+              <div class="play-col">
+                <div class="col-label">The Motion</div>
+                <p class="col-text">Build the governance cadence that makes TCS pull from AWS field teams — not push to them. Monthly operational QBR with AWS NAMER PDM/PSM leadership. Quarterly executive QBR with SCA KPI progress, vertical pipeline accountability, and named joint wins. JBP with committed pipeline targets by vertical. The goal: AWS AEs proactively bring TCS into account conversations before TCS asks.</p>
+                <p class="col-text">The lever was governance, not relationship. AWS PDMs have 50+ GSI partners competing for attention. The partners that get co-sell priority are the ones with structured cadences, clear SCA KPI accountability, and explicit asks — not the ones with the longest relationships.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PLAY 03 — The AWS Co-Sell Moat
+    ============================================================ -->
+    <section class="play" aria-labelledby="play3-title">
+      <div class="container">
+        <div class="play-inner">
+
+          <div class="play-index" aria-hidden="true">
+            <div class="play-num">03</div>
+            <div class="play-tag">The AWS<br>Co-Sell Moat</div>
+          </div>
+
+          <div class="play-content reveal">
+            <div class="play-header">
+              <h3 class="play-title" id="play3-title">The AWS Co-Sell Moat</h3>
+              <p class="play-tagline">The wrong response to Anthropic's JV is an Anthropic partnership. The right response is already built.</p>
+            </div>
+
+            <div class="play-proof-stat">
+              <div class="proof-num amber">$3M</div>
+              <div class="proof-stat-desc">
+                <div class="proof-stat-label">Pipeline from a single AWS field briefing</div>
+                <div class="proof-stat-sub">AWS Head of Industry GTM (L8) briefed · cross-industry CFO campaign · DoiT</div>
+              </div>
+            </div>
+
+            <div class="play-body">
+              <div class="play-col">
+                <div class="col-label">The Gap</div>
+                <p class="col-text">TCS Adaptive AI Cloud Suite (Agentic CloudOps, Agentic Test Orchestrator) is built on Amazon Q, Amazon AgentCore, and AWS Transform — every deployment IS an AWS consumption event. AWS AEs earn quota credit from recommending it. That structural incentive exists but has no NAMER co-sell playbook activating it. Meanwhile, Anthropic's JV targets the same BFSI and Healthcare accounts directly.</p>
+                <div class="named-targets">
+                  <div class="named-targets-label">Named Targets</div>
+                  <p class="named-targets-text">AWS Bedrock/Amazon Q North America field teams; BFSI and Healthcare accounts with AI modernization backlog and existing TCS delivery relationships.</p>
+                </div>
+              </div>
+              <div class="play-col">
+                <div class="col-label">The Motion</div>
+                <p class="col-text">Build the co-sell playbook that activates the structural AWS incentive. Brief AWS Bedrock and Amazon Q field teams on TCS Adaptive AI Cloud Suite — specifically enterprise AI governance and legacy modernization — where TCS wins and AWS earns consumption credit. Get 3 referenceable North America wins registered in AWS ACE in 90 days.</p>
+                <p class="col-text">AWS AEs who close TCS Adaptive AI deals will proactively bring TCS into future AI conversations. That's pull, not push — the distribution moat Anthropic's JV cannot build at enterprise scale with a 30-person team.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         90-DAY ROADMAP
+    ============================================================ -->
+    <section class="roadmap" aria-labelledby="roadmap-title">
+      <div class="container">
+        <div class="roadmap-header reveal">
+          <h2 class="roadmap-title" id="roadmap-title">90-Day Execution Map</h2>
+          <p class="roadmap-sub">Three phases. Sequenced for maximum SCA KPI impact and pipeline velocity.</p>
+        </div>
+        <div class="roadmap-grid reveal">
+          <div class="roadmap-phase">
+            <div class="phase-meta">
+              <span class="phase-seq">Phase 01</span>
+              <span class="phase-name">Land</span>
+              <span class="phase-span">Days 1–30</span>
+            </div>
+            <ul class="phase-items" aria-label="Land phase activities">
+              <li class="phase-item"><strong>SCA KPI Audit</strong>Which NAMER milestones are on track vs. behind</li>
+              <li class="phase-item"><strong>MAP Inventory</strong>Approved-but-undeployed programs across NAMER</li>
+              <li class="phase-item"><strong>AWS Field Mapping</strong>Active vs. dormant PDM/PSM coverage by vertical</li>
+              <li class="phase-item"><strong>JBP Architecture</strong>Vertical pipeline targets for BFSI, Healthcare, Manufacturing</li>
+            </ul>
+            <div class="phase-deliverable">
+              <div class="phase-deliverable-label">Day 30 Deliverable</div>
+              <p class="phase-deliverable-text">SCA KPI gap report + NAMER field coverage map + MAP pipeline inventory</p>
+            </div>
+          </div>
+          <div class="roadmap-phase">
+            <div class="phase-meta">
+              <span class="phase-seq">Phase 02</span>
+              <span class="phase-name">Expand</span>
+              <span class="phase-span">Days 31–60</span>
+            </div>
+            <ul class="phase-items" aria-label="Expand phase activities">
+              <li class="phase-item"><strong>First QBR</strong>AWS NAMER PDM/PSM leadership — establish cadence and SCA KPI accountability</li>
+              <li class="phase-item"><strong>MAP PoC Launch</strong>3–5 funded PoC programs in BFSI/Healthcare accounts</li>
+              <li class="phase-item"><strong>Adaptive AI Briefing</strong>AWS Bedrock/Amazon Q field teams briefed on TCS co-sell playbook</li>
+              <li class="phase-item"><strong>Internal Enablement</strong>TCS NAMER sales managers on Agentic AI Specialization commercial use cases</li>
+            </ul>
+            <div class="phase-deliverable">
+              <div class="phase-deliverable-label">Day 60 Deliverable</div>
+              <p class="phase-deliverable-text">First QBR delivered + 3 MAP PoCs launched + AWS field briefing complete</p>
+            </div>
+          </div>
+          <div class="roadmap-phase">
+            <div class="phase-meta">
+              <span class="phase-seq">Phase 03</span>
+              <span class="phase-name">Scale</span>
+              <span class="phase-span">Days 61–90</span>
+            </div>
+            <ul class="phase-items" aria-label="Scale phase activities">
+              <li class="phase-item"><strong>SCA Milestone</strong>First KPI progress report delivered to AWS partner team</li>
+              <li class="phase-item"><strong>FY27 JBP</strong>Vertical pipeline commitments published and AWS-reviewed</li>
+              <li class="phase-item"><strong>3 ACE Wins</strong>TCS Adaptive AI wins registered — referenceable NAMER case studies</li>
+              <li class="phase-item"><strong>Standing Governance</strong>Monthly ops QBR + quarterly exec QBR cadence established</li>
+            </ul>
+            <div class="phase-deliverable">
+              <div class="phase-deliverable-label">Day 90 Deliverable</div>
+              <p class="phase-deliverable-text">SCA KPI milestone + FY27 JBP published + 3 North America case studies in ACE</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WHY LEO
+    ============================================================ -->
+    <section class="why-leo" aria-labelledby="why-leo-label">
+      <div class="container">
+        <div class="label-grid">
+          <div class="section-label" id="why-leo-label" aria-label="Section: Why Leo">Why Leo</div>
+          <div class="why-leo-content reveal">
+            <h2 class="why-leo-title">The profile that built this plan from the inside.</h2>
+            <div class="proof-points">
+              <div class="proof-point">
+                <div class="pp-num" aria-hidden="true">1</div>
+                <p class="pp-text"><strong>4 years inside Amazon Web Services</strong> — $60M co-sell quota at 106% attainment. Built enablement frameworks for 900+ GSI professionals. Designed the QBR governance and JBP structures that GSIs use to engage AWS field teams. I know what AWS PDMs look for before they release MAP funding, because I was the one deciding.</p>
+              </div>
+              <div class="proof-point">
+                <div class="pp-num" aria-hidden="true">2</div>
+                <p class="pp-text"><strong>$30M in partner-sourced pipeline in 6 months at DoiT</strong> — 20x against quota. Zero-to-one enterprise channel build. AWS L8 adopted the methodology; $3M in pipeline from a single briefing event. Revenue conversion, not credential accumulation.</p>
+              </div>
+              <div class="proof-point">
+                <div class="pp-num" aria-hidden="true">3</div>
+                <p class="pp-text"><strong>67% FSI cycle compression at Cutover</strong> via MAP-funded PoC program. AWS Migration Competency attainment across NAMER, EMEA, ANZ, APJ. This is MAP activation in practice, not theory — the same motion Play 1 runs in North America.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER — Ft6 Letter Close
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-close reveal">
+
+        <p class="footer-close-p">TCS enters FY27 as the world's most credentialed AWS partner. The SCA is signed. The TCV is committed. The Agentic AI Specialization is live. What is missing is <em>activation</em> — the field cadence, MAP-funded PoCs, and co-sell playbooks that convert credential scale into recognized revenue.</p>
+
+        <p class="footer-close-p">I have run this motion from both sides of the relationship — four years deciding which GSIs get AWS co-sell priority, then building the partner programs that earn it. I am prepared to activate from day one.</p>
+
+        <div class="footer-signature">
+          <span class="footer-sig-em">— prepared for Naina Mittal, Global Head TCS–AWS Partnership</span>
+          <div class="footer-sig-name">Leo Thornton</div>
+          <div class="footer-sig-links">
+            <a href="mailto:leondrus.thornton@gmail.com" class="footer-link">leondrus.thornton@gmail.com</a>
+            <a href="https://calendly.com/leondrus/interviews" class="footer-link" target="_blank" rel="noopener noreferrer">calendly.com/leondrus/interviews</a>
+            <span class="footer-link">Director, Cloud Alliances</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!els.length) return;
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in-view');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.06 });
+      els.forEach(function (el) { obs.observe(el); });
+    })();
+  </script>
+
+</body>
+</html>
